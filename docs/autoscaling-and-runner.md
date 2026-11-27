@@ -76,3 +76,33 @@ The runner is built to end with the cluster deleted:
 
 The runner's behaviour is tested with stubs in [tests/](../tests/). Those tests
 make no cloud call.
+
+## Run it (moved from the README)
+
+Set the variables from the [README quick start](../README.md#quick-start) first.
+
+Pick one run; each bills once. Fixed pool, with `OCI_COMPARTMENT_ID`
+exported as in the quick start:
+
+```bash
+scripts/run_measured.sh \
+  --key-file ~/.ngc-key \
+  docs/runs/2026-10-01-fixed
+```
+
+<!-- separate: a second run bills again -->
+Or autoscale, after the one-time IAM setup in
+[autoscaling and the runner](docs/autoscaling-and-runner.md):
+
+```bash
+scripts/run_measured.sh --autoscale \
+  --key-file ~/.ngc-key \
+  docs/runs/2026-10-01-autoscale
+```
+
+The key file must have mode 600 or 400. The output directory must be new or
+empty.
+
+The runner ends with the cluster deleted, or exits non-zero with the
+watchdog still armed; the receipt records every phase. Details, scope, and
+the IAM setup: [docs/autoscaling-and-runner.md](docs/autoscaling-and-runner.md).
